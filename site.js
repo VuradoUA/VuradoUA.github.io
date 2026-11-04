@@ -116,37 +116,58 @@
     return t;
   }
 
+  // status flags: "completed" | "in progress" | "planned" (+ "adding extensions" on completed)
+  const STATUSES = ["completed", "in progress", "planned"];
+  function statusFlags(p) {
+    const ul = el("ul", "flags");
+    ul.setAttribute("aria-label", "Status");
+    const st = STATUSES.includes(p.status) ? p.status : "";
+    if (st) ul.append(el("li", `flag flag-${st.replace(" ", "-")}`, st));
+    if (st === "completed" && p.extending) ul.append(el("li", "flag flag-extending", "adding extensions"));
+    return ul;
+  }
+
+  // each project is a <details>: closed shows the pitch, open shows everything
   const projectList = $("#project-list");
   (D.projects || []).forEach((p) => {
-    const hasTerm = Array.isArray(p.terminal) && p.terminal.length > 0;
-    const art = el("article", hasTerm ? "project" : "project compact");
-    const info = el("div", "project-info");
+    const item = el("details", "project");
+    item.id = `project-${p.name}`;
 
-    if (p.context) info.append(el("p", "project-context", p.context));
-    const h = el("h3");
-    h.append(p.repo ? link(p.repo, p.name) : document.createTextNode(p.name));
-    info.append(h);
-    if (p.summary) info.append(el("p", "project-summary", p.summary));
-
-    if (Array.isArray(p.points) && p.points.length) {
-      const ul = el("ul", "project-points");
-      p.points.forEach((t) => ul.append(el("li", null, t)));
-      info.append(ul);
-    }
+    const sum = el("summary", "project-sum");
+    const head = el("div", "project-head");
+    if (p.context) head.append(el("p", "project-context", p.context));
+    const title = el("div", "project-title");
+    title.append(el("h3", null, p.name), statusFlags(p));
+    head.append(title);
+    if (p.summary) head.append(el("p", "project-summary", p.summary));
     if (Array.isArray(p.stack) && p.stack.length) {
       const ul = el("ul", "stack");
       ul.setAttribute("aria-label", "Built with");
       p.stack.forEach((t) => ul.append(el("li", null, t)));
+      head.append(ul);
+    }
+    const toggle = el("span", "project-toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    toggle.append(el("span", "when-closed", "[+] details"), el("span", "when-open", "[\u2212] close"));
+    sum.append(head, toggle);
+
+    const hasTerm = Array.isArray(p.terminal) && p.terminal.length > 0;
+    const body = el("div", hasTerm ? "project-body" : "project-body single");
+    const info = el("div", "project-info");
+    if (Array.isArray(p.points) && p.points.length) {
+      const ul = el("ul", "project-points");
+      p.points.forEach((t) => ul.append(el("li", null, t)));
       info.append(ul);
     }
     const links = el("div", "project-links");
     if (safeUrl(p.repo)) links.append(link(p.repo, "View source code", "btn btn-sm"));
     if (safeUrl(p.demo)) links.append(link(p.demo, "Live demo", "btn btn-sm btn-primary"));
     if (links.childElementCount) info.append(links);
+    body.append(info);
+    if (hasTerm) body.append(termWindow(`~/projects/${p.name}`, p.terminal));
 
-    art.append(info);
-    if (hasTerm) art.append(termWindow(`~/projects/${p.name}`, p.terminal));
-    projectList.append(art);
+    item.append(sum, body);
+    projectList.append(item);
   });
 
   const next = el("div", "project-next");
@@ -551,7 +572,8 @@
     } }],
     ["projects", { desc: "what I've built", run: () => {
       (D.projects || []).forEach((p) => {
-        out([{ text: pad(p.name, 16), cls: "acc" }, p.summary || ""]);
+        const st = p.status ? `[${p.status}${p.status === "completed" && p.extending ? ", adding extensions" : ""}] ` : "";
+        out([{ text: pad(p.name, 22), cls: "acc" }, { text: st, cls: p.status === "completed" ? "ok" : "hi" }, p.summary || ""]);
       });
       blank();
       out("type 'open <name>' to see the code.");

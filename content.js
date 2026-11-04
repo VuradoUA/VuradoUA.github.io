@@ -46,11 +46,16 @@ const SITE = {
     "Building security projects and publishing them on GitHub",
   ],
 
-  // Projetos. Campos: name, context, summary, points[], stack[], repo, demo, terminal[]
-  // terminal: linhas [tipo, texto] com tipo = "cmd" | "info" | "warn" | "ok" | "dim"
+  // Projetos. Aparecem fechados (só o resumo) e abrem ao clicar.
+  // Campos: name, status, extending, context, summary, points[], stack[], repo, demo, terminal[]
+  //   status:    "completed" | "in progress" | "planned"
+  //   extending: true  -> mostra também a flag "adding extensions" (só conta se status = "completed")
+  //   terminal:  linhas [tipo, texto] com tipo = "cmd" | "info" | "warn" | "ok" | "dim"
   projects: [
     {
       name: "quantumtrace",
+      status: "completed",
+      extending: true,
       context: "JunctionX Lisbon hackathon",
       summary: "A post-quantum readiness scanner. It finds the cryptography a quantum computer will break and tells you what to migrate first.",
       points: [
@@ -68,6 +73,27 @@ const SITE = {
         ["dim",  "    network 96.5   code 47.5   cloud 81.9"],
         ["ok",   "7 of 97 TLS sessions already use a PQ key exchange"],
         ["ok",   "wrote cbom.json  report.json  findings.json"],
+      ],
+    },
+    {
+      name: "simple-port-scanner",
+      status: "in progress",
+      context: "Personal project",
+      summary: "A TCP port scanner written from scratch in C with POSIX sockets, to learn how tools like nmap work underneath.",
+      points: [
+        "Resolves the target hostname with getaddrinfo and validates the port given on the command line.",
+        "Built with strict compiler flags (-Wall -Wextra -Wpedantic) and a debug target that runs AddressSanitizer and UBSan.",
+        "Work in progress: the scanning engine is the next step.",
+      ],
+      stack: ["C11", "POSIX sockets", "Make", "ASan/UBSan"],
+      repo: "https://github.com/VuradoUA/simple-port-scanner",
+      demo: "",
+      terminal: [
+        ["cmd", "make"],
+        ["cmd", "./portscan localhost 22"],
+        ["dim", "Scanning 127.0.0.1 port 22"],
+        ["cmd", "./portscan localhost 99999"],
+        ["dim", "Invalid port: 99999"],
       ],
     },
   ],

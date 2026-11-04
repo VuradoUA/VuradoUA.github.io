@@ -410,23 +410,81 @@ kbd {
 /* ---------- projects ---------- */
 .projects { display: grid; gap: 24px; }
 
+/* collapsible project card (<details>) */
 .project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
-  padding: 32px;
   background: linear-gradient(180deg, rgba(15, 24, 41, .9), rgba(15, 24, 41, .55));
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   transition: border-color .2s;
 }
-.project:hover { border-color: var(--line-2); }
-.project.compact { grid-template-columns: 1fr; }
+.project:hover, .project[open] { border-color: var(--line-2); }
+
+.project-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 32px;
+  align-items: start;
+  padding: 26px 28px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--r-lg);
+}
+.project-sum::-webkit-details-marker { display: none; }
+.project-sum:focus-visible { outline-offset: -3px; }
+
 .project-context { font: 500 .8125rem var(--mono); color: var(--blue-hi); margin-bottom: 8px; }
-.project h3 { font: 600 1.625rem/1.2 var(--mono); letter-spacing: -.02em; color: #eef3fa; }
-.project h3 a { color: inherit; text-decoration: none; }
-.project h3 a:hover { color: var(--blue-hi); }
-.project-summary { margin-top: 12px; font-size: 1.0625rem; }
+.project-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.project h3 { font: 600 1.5rem/1.2 var(--mono); letter-spacing: -.02em; color: #eef3fa; }
+.project-summary { margin-top: 10px; font-size: 1.0625rem; max-width: 40em; }
+
+.project-toggle {
+  font: 500 .8125rem var(--mono);
+  color: var(--blue-hi);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  white-space: nowrap;
+  transition: border-color .15s, color .15s;
+}
+.project-sum:hover .project-toggle { border-color: var(--blue); color: #fff; }
+.project .when-open,
+.project[open] .when-closed { display: none; }
+.project[open] .when-open { display: inline; }
+
+/* status flags */
+.flags { display: flex; flex-wrap: wrap; gap: 6px; }
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 .6875rem/1 var(--mono);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.flag-completed   { color: var(--green); }
+.flag-in-progress { color: var(--blue-hi); }
+.flag-in-progress::before { animation: blink 1.4s steps(1) infinite; }
+.flag-planned     { color: var(--muted); border-style: dashed; }
+.flag-planned::before { background: transparent; border: 1px solid currentColor; }
+.flag-extending   { color: var(--blue-hi); }
+.flag-extending::before { content: "+"; width: auto; height: auto; background: none; border-radius: 0; }
+
+/* expanded part */
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  margin: 0 28px;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line);
+}
+.project-body.single { grid-template-columns: 1fr; }
+.project[open] .project-body { animation: unfold .28s ease; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+.project-info .project-points:first-child { margin-top: 0; }
 .project-points { margin-top: 16px; }
 .project-points li { position: relative; padding-left: 1.3em; color: var(--muted); font-size: .9375rem; }
 .project-points li + li { margin-top: 8px; }
@@ -440,6 +498,7 @@ kbd {
   padding: 6px 8px;
 }
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.project .stack { margin-top: 16px; }
 .project .term { align-self: start; font-size: .8125rem; }
 .project .term-body { padding: 16px 18px; }
 
@@ -726,7 +785,7 @@ html.framed body::before {
   :root { --rail: 200px; }
   .section { gap: 40px; }
   .hero { gap: 44px; }
-  .project { grid-template-columns: 1fr; }
+  .project-body { grid-template-columns: 1fr; gap: 28px; }
 }
 
 @media (max-width: 900px) {
@@ -765,7 +824,9 @@ html.framed body::before {
   .lead { font-size: 1.0625rem; }
   .cta .btn { flex: 1 1 auto; justify-content: center; }
   .section h2 { font-size: 1.625rem; }
-  .project { padding: 22px 18px; gap: 26px; }
+  .project-sum { grid-template-columns: 1fr; padding: 20px 18px; }
+  .project-toggle { justify-self: start; }
+  .project-body { margin: 0 18px; padding: 20px 0 22px; }
   .term-body { padding: 14px; }
   .term { font-size: .8125rem; }
 
