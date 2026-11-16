@@ -23,7 +23,7 @@ const SITE = {
     github:    "https://github.com/VuradoUA",
     linkedin:  "https://www.linkedin.com/in/vladyslav-serhiychyk-105598334/",
     tryhackme: "https://tryhackme.com/p/Vurado",
-    cv:        "",   // ex.: "cv.pdf"
+    cv:        "/cv/",   // página do CV (pasta cv/). Para o atualizar, troca o PDF e as imagens lá dentro
     location:  "Lisbon, Portugal",
   },
 

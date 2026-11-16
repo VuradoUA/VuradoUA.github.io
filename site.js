@@ -75,8 +75,6 @@
   $$("[data-cv]").forEach((a) => {
     if (!cvUrl) return;
     a.href = cvUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
     a.hidden = false;
   });
   const yearEl = $("#year");
@@ -275,7 +273,7 @@
     ["LinkedIn", C.linkedin, C.linkedin && strip(C.linkedin)],
     ["GitHub", C.github, C.github && strip(C.github)],
     ["TryHackMe", C.tryhackme, C.tryhackme && strip(C.tryhackme)],
-    ["CV", cvUrl, cvUrl && "Download PDF"],
+    ["CV", cvUrl, cvUrl && "View CV"],
     ["Location", "", C.location],
   ].forEach(([label, href, text]) => {
     if (!text) return;
@@ -591,8 +589,8 @@
     } }],
     ["cv", { desc: "open my CV", run: () => {
       if (!cvUrl) { out("cv: not published yet. type 'email' and ask me for it."); return; }
-      openExternal(cvUrl);
-      out("opening CV in a new tab.");
+      out("opening CV...");
+      window.location.assign(cvUrl);
     } }],
     ["open", { desc: "open <project|github|linkedin|tryhackme>", run: (args) => {
       const what = (args[0] || "").toLowerCase();
