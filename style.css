@@ -887,3 +887,25 @@ body.cv-page::after { content: none; }   /* no scanlines over the paper */
   .cv-main { padding-top: 32px; }
   .cv-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+.tl-action { margin-top: 12px; }
+
+/* ---------- certificates page (/certs/) ---------- */
+.certs-lead { margin-top: 12px; color: var(--muted); max-width: 40em; }
+.certs-index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.certs-index a {
+  font: .8125rem var(--mono);
+  color: var(--blue-hi);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  text-decoration: none;
+}
+.certs-index a:hover { border-color: var(--blue); color: #fff; }
+.cert { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.cert:first-child { margin-top: 32px; }
+.cert-head h2 { font: 600 1.375rem/1.25 var(--mono); letter-spacing: -.01em; color: #eef3fa; }
+.cert-meta { margin-top: 6px; font-size: .8125rem; color: var(--blue-hi); }
+.cert-desc { margin-top: 8px; font-size: .9375rem; color: var(--muted); }
+.cert-sheet { margin-top: 20px; }
+.certs-main > .cv-actions { margin-top: 56px; }

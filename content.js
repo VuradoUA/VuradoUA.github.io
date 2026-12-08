@@ -34,7 +34,7 @@ const SITE = {
     ["school",    "NOVA FCT, Lisbon"],
     ["graduates", "2027"],
     ["speaks",    "Portuguese, Ukrainian, English"],
-    ["training",  "TryHackMe, preparing PT1"],
+    ["training",  "TryHackMe Jr Penetration Tester"],
     ["status",    "open to internships & junior roles", "ok"],
   ],
 
@@ -137,18 +137,36 @@ const SITE = {
     },
     {
       period: "ongoing", now: true,
-      role: "TryHackMe Premium",
-      org: "Hands-on offensive security training",
-      desc: "Finishing the fundamentals modules (networking, Linux, web) before moving on to the offensive paths.",
+      role: "Jr Penetration Tester path",
+      org: "TryHackMe Premium, hands-on offensive security training",
+      desc: "Completed the Cyber Security 101 path (December 2026). Now working through the Jr Penetration Tester path.",
       link: "https://tryhackme.com/p/Vurado",
       status: "in progress",
+      action: { label: "View certificates", href: "/certs/" },
     },
     {
       period: "next",
-      role: "PT1, Junior Penetration Tester",
-      org: "TryHackMe certification",
-      desc: "Practical pentest exam. Preparing for it now.",
+      role: "PT1 or an equivalent certification",
+      org: "Practical penetration testing certification",
+      desc: "The goal once the Jr Penetration Tester path is done.",
       status: "planned",
+    },
+  ],
+
+  // Certificados, mostrados em /certs/ (o mais recente primeiro).
+  // Para adicionar um: põe o PDF e as imagens na pasta certs/ e copia um objeto.
+  // As imagens fazem-se a partir do PDF (largura 1600 px e 800 px).
+  certs: [
+    {
+      name: "Cyber Security 101",
+      issuer: "TryHackMe",
+      date: "7 December 2026",
+      id: "THM-LOPUCPMAP3",
+      desc: "Learning path, 14 modules and 56 hands-on labs (45 hours).",
+      image: "/certs/thm-cyber-security-101.png",
+      imageSmall: "/certs/thm-cyber-security-101-sm.png",
+      pdf: "/certs/thm-cyber-security-101.pdf",
+      verify: "https://tryhackme.com/certificate/THM-LOPUCPMAP3",
     },
   ],
 

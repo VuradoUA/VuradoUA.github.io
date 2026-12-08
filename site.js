@@ -186,6 +186,7 @@
       body.append(role);
       if (it.org) body.append(el("p", "tl-org", it.org));
       if (it.desc) body.append(el("p", "tl-desc", it.desc));
+      if (it.action && safeUrl(it.action.href)) body.append(link(it.action.href, it.action.label, "btn btn-sm tl-action"));
       li.append(body);
       ol.append(li);
     });
@@ -591,6 +592,10 @@
       if (!cvUrl) { out("cv: not published yet. type 'email' and ask me for it."); return; }
       out("opening CV...");
       window.location.assign(cvUrl);
+    } }],
+    ["certs", { desc: "see my certificates", run: () => {
+      out("opening certificates...");
+      window.location.assign("/certs/");
     } }],
     ["open", { desc: "open <project|github|linkedin|tryhackme>", run: (args) => {
       const what = (args[0] || "").toLowerCase();
